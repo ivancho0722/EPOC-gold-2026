@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <meta property="og:title" content="EPOC · GOLD 2026 — Actualización en Terapia Respiratoria">
 <meta property="og:description" content="De la consulta a la UCI. 9 módulos, 6 casos clínicos y certificado. Creado por Ft. Mg. Iván Valverde · HERO Simulation Lab™">
 <meta property="og:image" content="https://ivancho0722.github.io/EPOC-gold-2026/portada.jpg">
@@ -1361,6 +1362,10 @@ header .logo{font-size:min(1.7rem,27px)}
 }
 @media (max-width:400px){#fsBtn{display:none}}
 body.thL .tk.seen em{background:rgba(6,106,56,.14);color:#05592f}
+/* el sitio maneja sus propios temas: evita que el navegador del celular fuerce su "modo oscuro" */
+:root{color-scheme:dark light}
+body{color-scheme:dark}body.thL :is(input,select,textarea){color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--pcs:dark}}
 
 </style>
 </head>
