@@ -1276,6 +1276,10 @@ html.fzL .caRow{grid-template-columns:minmax(0,1fr)}html.fzL .caRt{text-align:le
 
 .lxBox{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}.lxBox .lgStage{max-width:none}
 @media (max-width:700px){.lxBox{grid-template-columns:minmax(0,1fr)!important}}
+/* sin ingreso no se ve el curso */
+body.noAuth #app,body.noAuth footer{display:none!important}
+#authGate{display:none}body.noAuth #authGate{display:flex;min-height:70vh;align-items:center;justify-content:center;padding:1.5rem}
+.agBox{max-width:440px;text-align:center;padding:2rem 1.6rem;border-radius:20px;background:var(--card);border:1px solid var(--cardB);box-shadow:var(--shd)}.agBox h2{margin:.6rem 0}.agBox p{color:var(--mu);line-height:1.5}
 
 /* ===== HERO Clinical Premium ===== */
 :root{--card:rgba(9,24,45,.74);--cardB:rgba(255,255,255,.09);--rad:16px;--shd:0 12px 32px rgba(0,0,0,.38)}
@@ -6000,7 +6004,7 @@ const nextMod=()=>MODS.findIndex(m=>!S.done[m.id]);
 
 /* ================= ROUTING ================= */
 function pct(){const n=MODS.filter(m=>S.done[m.id]).length+CASES.filter(c=>(S.cases||{})[c.id]>=70).length*.5+(S.cert?1:0);return Math.round(n/(MODS.length+4)*100)}
-function go(v,arg){if(typeof ttsStop==='function')ttsStop();try{if(SHEET_URL&&!ACC&&S.onb&&!sessionStorage.getItem('hero_off'))setTimeout(()=>loginBox(),0)}catch(e){}window.scrollTo(0,0);({home:renderHome,mod:renderMod,tools:renderTools,eval:renderEval,cert:renderCert,cases:renderCases})[v](arg)}
+function go(v,arg){if(typeof ttsStop==='function')ttsStop();try{if(SHEET_URL&&!ACC){authUI();if(S.onb)setTimeout(()=>loginBox(),0)}}catch(e){}window.scrollTo(0,0);({home:renderHome,mod:renderMod,tools:renderTools,eval:renderEval,cert:renderCert,cases:renderCases})[v](arg)}
 
 function renderHome(){
   const ni=nextMod();
@@ -6644,7 +6648,7 @@ function push(force){
 function beacon(){
  if(!SHEET_URL||!ACC||SY.rev===SY.sent&&Date.now()-SY.lastPush<60000)return;
  try{if(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,JSON.stringify({action:'save',doc:ACC.doc,ph:ACC.ph,state:pack()}))){SY.sent=SY.rev;SY.lastPush=Date.now()}}catch(e){}}
-function setSy(st){SY.st=st;renderSy()}
+function setSy(st){SY.st=st;renderSy();authUI()}
 function renderSy(){
  if(!SHEET_URL)return;let b=$('#syBtn');
  if(!b){b=document.createElement('button');b.id='syBtn';b.onclick=()=>ACC?accBox():loginBox();const m=document.querySelector('header .modes');m.insertBefore(b,$('#fsBtn'))}
@@ -6652,7 +6656,11 @@ function renderSy(){
  const L={ok:['cloudok','Guardado',`Avance guardado en la nube · ${hr}`],up:['cloudup','Guardando…','Guardando tu avance'],pend:['cloudup','Conectando…','Conectando con la nube'],err:['cloudoff','Sin conexión','Sin conexión: tu avance queda en este equipo y se subirá al reconectar'],off:['cloud','Guardar en la nube','Ingresa para guardar tu avance en la nube']}[st];
  b.className=st;b.innerHTML=svgI(L[0])+`<span>${L[1]}</span>`;b.title=L[2];b.setAttribute('aria-label',L[2])}
 const localHas=()=>Object.keys(S.done||{}).length>0||Object.keys(S.steps||{}).some(k=>S.steps[k]>0)||Object.keys(S.cases||{}).length>0||(S.time||0)>180;
-function cloudGate(){if(SHEET_URL&&!ACC&&!sessionStorage.getItem('hero_off'))loginBox()}
+function cloudGate(){authUI();if(SHEET_URL&&!ACC)loginBox()}
+/* sin cuenta no se ve el curso: se oculta todo y queda solo el botón de ingreso */
+function authUI(){const lock=!!SHEET_URL&&!ACC;document.body.classList.toggle('noAuth',lock);let g=document.getElementById('authGate');
+ if(lock&&!g){g=document.createElement('div');g.id='authGate';g.innerHTML=`<div class="agBox"><div class="onbIc">${svgI('lock')}</div><h2>Ingresa para ver el curso</h2><p>Curso exclusivo para <b>colaboradores de la Fundación Valle del Lili</b>. Necesitas tu documento y tu clave de 4 dígitos. Cada ingreso queda registrado.</p><button class="btn pri" id="agGo">Ingresar ›</button></div>`;document.body.appendChild(g);g.querySelector('#agGo').onclick=()=>loginBox()}
+ if(!lock&&g)g.remove()}
 const DEV=(()=>{let d='';try{d=localStorage.getItem('hero_dev')||'';if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('hero_dev',d)}}catch(e){}return d})();
 const UAS=(()=>{const u=navigator.userAgent;const os=/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'Otro';const br=/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':/Firefox\//.test(u)?'Firefox':'Otro';return os+' · '+br+' · '+screen.width+'x'+screen.height})();
 const BLOQ='Tu acceso a este curso está suspendido. Si eres colaborador de la Fundación Valle del Lili, comunícate con el coordinador del curso.';
@@ -6669,7 +6677,7 @@ function loginBox(){
    <p class="lgMsg" id="lgMsg">${msg||''}</p>
    <button class="btn pri lgGo" id="lgGo">Ingresar ›</button>
    <p class="lgHelp">Si es tu primera vez, la clave que escribas será tu clave. ¿La olvidaste? Pide al instructor que la restablezca.</p>
-   <button class="lgSkip" id="lgS" hidden>Continuar sin conexión por ahora (te pediremos ingresar más tarde)</button></div>`;
+</div>`;
   const D=$('#lgD',d),Pp=$('#lgP',d),M=$('#lgMsg',d),G=$('#lgGo',d);
   Pp.oninput=()=>Pp.value=Pp.value.replace(/\D/g,'').slice(0,4);
   const go1=()=>{const doc=normDoc(D.value),pin=Pp.value;
@@ -6682,9 +6690,8 @@ function loginBox(){
     else if(r&&r.error==='bloqueado'){M.className='lgMsg bad';M.textContent=BLOQ}
     else if(r&&r.error==='nuevo')step2(doc,pin);
     else if(r&&r.error==='clave'){M.className='lgMsg bad';M.textContent='Clave incorrecta para ese documento.';Pp.value='';Pp.focus()}
-    else{M.className='lgMsg bad';M.textContent=r&&r.error?'El servidor del curso respondió con un error: '+r.error:'No se pudo conectar con el servidor del curso. Revisa tu internet e intenta de nuevo.';if(!r)$('#lgS',d).hidden=false}})};
+    else{M.className='lgMsg bad';M.textContent=r&&r.error?'El servidor del curso respondió con un error: '+r.error:'No se pudo conectar con el servidor del curso. Revisa tu internet e intenta de nuevo.'}})};
   G.onclick=go1;[D,Pp].forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')go1()});
-  $('#lgS',d).onclick=()=>{try{sessionStorage.setItem('hero_off','1')}catch(e){}close();renderSy();toast('Sin conexión: te pediremos ingresar más tarde')};
   setTimeout(()=>(doc?Pp:D).focus(),50)};
  const step2=(doc,pin)=>{
   d.innerHTML=`<div class="mbox lgBox"><div class="onbIc">${svgI('user')}</div><h2>Crea tu cuenta</h2>
@@ -6742,7 +6749,7 @@ function accBox(){
   beacon();ACC=null;try{localStorage.removeItem(ACCK);localStorage.removeItem(KEY+'_pend')}catch(e){}
   S={done:{},steps:{},evalBest:null,name:'',doc:'',time:0,cert:null,review:[],cases:{},read:{},onb:1};_saveLocal();d.remove();setSy('off');go('home');toast('Sesión cerrada');loginBox()}}
 function cloudBoot(){
- if(!SHEET_URL)return;renderSy();
+ if(!SHEET_URL)return;renderSy();authUI();
  if(ACC){S.doc=ACC.doc;S.name=S.name||ACC.name;SY.sig=sigOf();SY.rev++;push(true)}
  else if(S.onb)loginBox();
  addEventListener('online',()=>ACC&&push(true));
