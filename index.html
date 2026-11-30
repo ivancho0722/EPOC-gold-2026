@@ -1287,6 +1287,16 @@ body.noAuth #app,body.noAuth footer{display:none!important}
 .pChip{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .6rem;border-radius:999px;border:1.5px solid rgba(255,176,32,.55);background:rgba(255,176,32,.1);font:700 .8rem 'Montserrat',sans-serif;color:var(--tx);white-space:nowrap}
 .stNext .pChips{justify-content:flex-start}
 .whereM .mbox{max-width:460px;text-align:center}.whereM .wTxt{margin:.6rem 0 0;font-weight:700}.whereM .lnk{display:block;margin:.7rem auto 0}
+/* panel de participantes (instructor) */
+.ptList{display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
+.ptRow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) auto auto;gap:.6rem 1rem;align-items:center;text-align:left;width:100%;padding:.75rem 1rem;border-radius:14px;border:1px solid var(--ln,rgba(255,255,255,.12));background:var(--card,rgba(255,255,255,.04));color:var(--tx);font:inherit;cursor:pointer}
+.ptRow:hover,.ptRow:focus-visible{border-color:var(--cy);outline:none}
+.ptN,.ptS{display:flex;flex-direction:column;min-width:0}.ptN b{overflow-wrap:anywhere}.ptN small,.ptS small{opacity:.8;font-size:.8rem}
+.ptS b{font-size:1.1rem}.ptC{display:flex;gap:.3rem}.ptGo{font-weight:700;color:var(--cy);white-space:nowrap}
+.cd{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;border:2px solid;font-style:normal;font-size:.95rem}
+.cd.lv-none{border-color:rgba(150,160,180,.45);background:transparent;opacity:.55}
+.ptLeg .lv{display:inline-block;margin:.15rem .1rem}
+@media (max-width:640px){.ptRow{grid-template-columns:minmax(0,1fr) auto}.ptN,.ptS{grid-column:1/-1}.ptC{grid-column:1;grid-row:3}.ptGo{grid-column:2;grid-row:3}}
 
 /* ===== HERO Clinical Premium ===== */
 :root{--card:rgba(9,24,45,.74);--cardB:rgba(255,255,255,.09);--rad:16px;--shd:0 12px 32px rgba(0,0,0,.38)}
@@ -1907,6 +1917,8 @@ body:where(.thL){background:radial-gradient(1200px 700px at 15% 20%,#cfdbe7 0%,t
 :where(body.thL) .lgExc:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border:1.5px solid rgba(200,129,0,0.5);background:rgba(200,129,0,0.1)}
 :where(body.thL) .mRoute:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){background:rgba(0,156,173,0.06)}
 :where(body.thL) .pChip:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border:1.5px solid rgba(200,129,0,0.55);background:rgba(200,129,0,0.1)}
+:where(body.thL) .ptRow:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border:1px solid var(--ln,rgba(15,40,70,0.12));background:var(--card,rgba(15,40,70,0.04))}
+:where(body.thL) .cd.lv-none:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border-color:rgba(75,85,105,0.45)}
 body:where(.thL){background:#eef0f7}
 :where(body.thL) .mCard:hover:not(.locked):where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)),:where(body.thL) .endCard:hover:not(.locked):where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)),:where(body.thL) .caseCard:hover:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border-color:rgba(0,156,173,0.38)!important}
 :where(body.thL) .sub2:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){color:#091724}
@@ -5959,15 +5971,41 @@ function jorgeOutcome(){const v=JIDS.map(k=>+((S.cases||{})['k_j_'+k])||0),n3=v.
  if(n3>=7)return ['good','Un año después, don Jorge completó la rehabilitación pulmonar, no ha vuelto a hospitalizarse y camina 410 m en la prueba de 6 minutos. Tus decisiones fueron acertadas desde la primera vez.'];
  if(n3>=4)return ['mid','Un año después, don Jorge está estable y sigue en rehabilitación. Tuvo una exacerbación moderada que se manejó en casa. Algunas decisiones necesitaron un segundo intento: revisa en Mis competencias clínicas cuáles conviene repasar.'];
  return ['low','Un año después, don Jorge sigue en control, pero el camino fue más difícil. Varias decisiones necesitaron más de un intento: Mis competencias clínicas te muestra qué practicar para llegar mejor preparado a la evaluación.']}
-function renderExp(){window.scrollTo(0,0);const out=jorgeOutcome();
- app.innerHTML=`<div class="view"><div class="mTop"><button class="back" onclick="go('home')">← Inicio</button><div class="mTitle"><span class="n">📋</span>Mis competencias clínicas</div></div>
-  <section class="expHd"><div><small>Terapia Respiratoria · EPOC GOLD 2026</small><h2>${S.name||'Estudiante'}</h2><p>Aquí ves tu avance: lo que demuestras al resolver problemas clínicos. Si repites una actividad, se actualiza con tu mejor resultado.</p></div>
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function renderExp(who){window.scrollTo(0,0);const out=jorgeOutcome();
+ app.innerHTML=`<div class="view"><div class="mTop">${who?'<button class="back" onclick="renderPart()">← Participantes</button>':'<button class="back" onclick="go(\'home\')">← Inicio</button>'}<div class="mTitle"><span class="n">📋</span>${who?'Competencias del participante':'Mis competencias clínicas'}</div></div>
+  <section class="expHd"><div><small>${who?'Vista del instructor · solo lectura':'Terapia Respiratoria · EPOC GOLD 2026'}</small><h2>${escH(S.name||'Estudiante')}</h2><p>${who?`${escH(who.area||'Sin área')} · Documento ${escH(who.doc)} · Avance ${+who.pct||0}%`:'Aquí ves tu avance: lo que demuestras al resolver problemas clínicos. Si repites una actividad, se actualiza con tu mejor resultado.'}</p></div>
    <div class="expLeg"><span class="lv lv-dem">Demostrada</span><span class="lv lv-mej">Por mejorar</span><span class="lv lv-rep">Volver a practicar</span></div></section>
   ${out?`<div class="jOut ${out[0]} ${out[0]!=='low'?'hasImg':''}">${out[0]!=='low'?jCine('m7n','Don Jorge en su casa con su terapeuta'):''}<div><b>🧓 Don Jorge · un año después</b><p>${out[1]}</p></div></div>`:''}
   <div class="expG">${COMP.map(c=>{const s=compState(c);return `<article class="expC st-${s.st[0]}"><div class="expT"><span class="ei">${c.ic}</span><div><h3>${c.t}</h3><p>${c.d}</p></div><span class="lv lv-${s.st[0]}">${s.st[1]}</span></div>
    <div class="expP"><i style="width:${s.done/s.ev.length*100}%"></i></div><small class="expN">${s.done} de ${s.ev.length} evidencias</small>
-   <ul class="expL">${s.ev.map((e,k)=>{const v=s.v[k];return `<li><span>${e[2]}</span>${v?`<em class="lv lv-${CLV[v][0]}">${CLV[v][1]}</em>`:'<em class="lv lv-none">Pendiente</em>'}${v!==3?`<button class="btn sm" data-e="${e[0]}">${v?'Practicar de nuevo':'Ir'} ›</button>`:''}</li>`}).join('')}</ul></article>`}).join('')}</div></div>`;
+   <ul class="expL">${s.ev.map((e,k)=>{const v=s.v[k];return `<li><span>${e[2]}</span>${v?`<em class="lv lv-${CLV[v][0]}">${CLV[v][1]}</em>`:'<em class="lv lv-none">Pendiente</em>'}${v!==3&&!who?`<button class="btn sm" data-e="${e[0]}">${v?'Practicar de nuevo':'Ir'} ›</button>`:''}</li>`}).join('')}</ul></article>`}).join('')}</div></div>`;
  $$('.expL [data-e]').forEach(b=>b.onclick=()=>goEv(EVD.find(e=>e[0]===b.dataset.e)))}
+/* ---- Instructor: participantes ---- */
+function renderExpOf(w){const keep=S;S=Object.assign({done:{},steps:{},cases:{},name:''},w.state||{},{name:w.name||''});S.done=S.done||{};S.steps=S.steps||{};S.cases=S.cases||{};try{renderExp(w)}finally{S=keep}}
+let PART=null,PTQ='';const IKK=KEY+'_ik';
+const instKey=()=>{try{return sessionStorage.getItem(IKK)||''}catch(e){return ''}};
+function askIK(next){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="mbox"><h3>👥 Participantes</h3><p class="note">Escribe la clave del panel de participantes: la que pusiste en el script de la hoja de Google, en <b>CLAVE_INSTRUCTOR</b>.</p><input class="num" id="ikIn" type="password" autocomplete="off" placeholder="Clave del panel" style="width:100%"><div class="instRow"><button class="btn pri" id="ikOk">Entrar</button><button class="btn" id="ikX">Cancelar</button></div></div>`;
+ document.body.appendChild(d);const ok=()=>{const v=$('#ikIn',d).value.trim();if(!v)return;try{sessionStorage.setItem(IKK,v)}catch(e){}d.remove();next()};
+ $('#ikOk',d).onclick=ok;$('#ikIn',d).onkeydown=e=>{if(e.key==='Enter')ok()};$('#ikX',d).onclick=()=>d.remove();setTimeout(()=>$('#ikIn',d).focus(),60)}
+function instCall(params,cb){if(!SHEET_URL){toast('El curso no está conectado a la hoja de Google');return}const k=instKey();if(!k){askIK(()=>instCall(params,cb));return}
+ toast('Cargando…');jsonp(Object.assign({key:k},params),r=>{if(!r){toast('No se pudo conectar. Revisa tu internet e intenta de nuevo.');return}
+  if(r.error==='clave'){try{sessionStorage.removeItem(IKK)}catch(e){}toast('Clave incorrecta');askIK(()=>instCall(params,cb));return}
+  if(r.error==='sin_clave'){toast('Primero escribe CLAVE_INSTRUCTOR en el script de la hoja de Google');return}
+  if(!r.ok){toast('No se encontró la información');return}cb(r)},30000)}
+const compCls=s=>({'Demostrada':'dem','Por mejorar':'mej','Volver a practicar':'rep'})[s]||(String(s).indexOf('En progreso')===0?'prog':'none');
+function renderPart(){if(!INST){go('home');return}if(PART){drawPart();return}instCall({action:'inst_list'},r=>{PART=r.list||[];drawPart()})}
+function drawPart(){window.scrollTo(0,0);const L=PART.slice().sort((a,b)=>(b.last||0)-(a.last||0));
+ app.innerHTML=`<div class="view"><div class="mTop"><button class="back" onclick="renderInst()">← Panel instructor</button><div class="mTitle"><span class="n" style="color:var(--am)">👥</span>Participantes (${L.length})</div></div>
+  <div class="instRow"><input class="num" id="ptQ" placeholder="Buscar por nombre, documento o área" value="${escH(PTQ)}"><button class="btn" id="ptR">↻ Actualizar</button></div>
+  <p class="note ptLeg">Toca un participante para ver sus competencias. <span class="lv lv-dem">Demostrada</span> <span class="lv lv-mej">Por mejorar</span> <span class="lv lv-rep">Volver a practicar</span> <span class="lv lv-prog">En progreso</span></p>
+  <div class="ptList" id="ptL"></div></div>`;
+ const fd=x=>x?new Date(x).toLocaleDateString('es-CO',{day:'numeric',month:'short'}):'—';
+ const draw=()=>{PTQ=$('#ptQ').value;const q=fold(PTQ);
+  $('#ptL').innerHTML=L.filter(p=>!q||fold(p.name+' '+p.doc+' '+p.area).includes(q)).map(p=>`<button class="ptRow" data-d="${escH(p.doc)}"><span class="ptN"><b>${escH(p.name)}</b><small>${escH(p.area||'Sin área')} · ${escH(p.doc)}${p.bloq?' · <em class="lv lv-rep">Bloqueado</em>':''}</small></span><span class="ptS"><b>${+p.pct||0}%</b><small>${+p.mods||0}/9 módulos · ${+p.cases||0}/6 casos${p.cert?' · 🏅 certificado':''} · ${fd(p.last)}</small></span><span class="ptC">${(p.comp||[]).map((c,i)=>COMP[i]?`<i class="cd lv-${compCls(c)}" title="${COMP[i].t}: ${escH(c)}" aria-label="${COMP[i].t}: ${escH(c)}">${COMP[i].ic}</i>`:'').join('')}</span><span class="ptGo">Ver ›</span></button>`).join('')||'<p class="note">No hay participantes con ese criterio.</p>';
+  $$('.ptRow').forEach(b=>b.onclick=()=>instCall({action:'inst_get',doc:b.dataset.d},r=>renderExpOf(r)))};
+ $('#ptQ').oninput=draw;$('#ptR').onclick=()=>{PART=null;renderPart()};draw()}
 const casesUnlocked=()=>!!S.done.m7;
 const jAvt=()=>`<div class="jAv">${JIMG.av?`<img src="${JIMG.av}" alt="Don Jorge">`:'DJ'}</div>`;
 function jHead(J){return `<div class="jHd">${jAvt()}<div><b>Don Jorge · ${J.when}</b><small>${JP}</small></div></div>`}
@@ -6363,14 +6401,14 @@ function renderTools(){
 
 /* ================= MODO INSTRUCTOR ================= */
 // Modo instructor (revisión docente; no es un mecanismo de seguridad real). Acceso: 5 clics sobre el logo HERO o #instructor al final de la URL.
-const INST_PIN_HASH='0HSVXXV'; // PIN guardado como hash. Para cambiarlo: en la consola del navegador ejecuta hash('TU_NUEVO_PIN') y pega aquí el resultado.
+const INST_PIN_HASH='0JVLCHG'; // PIN guardado como hash. Para cambiarlo: en la consola del navegador ejecuta hash('TU_NUEVO_PIN') y pega aquí el resultado.
 let INST=false;try{INST=sessionStorage.getItem(KEY+'_inst')==='1'}catch(e){}
 function sampleCert(name,doc,score){return {name:name||'Nombre Apellido del Estudiante',doc:doc||'1.234.567.890',score:score||'9/10',time:5*3600+20*60,date:new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}),code:'EPOC26-DEMO-0000',reg:'local'}}
 function instBadge(){let b=$('#instB');if(INST&&!b){b=document.createElement('button');b.id='instB';b.innerHTML='🎓 MODO INSTRUCTOR';b.onclick=renderInst;document.querySelector('header .modes').prepend(b)}if(!INST&&b)b.remove()}
 function askPin(){
   const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="mbox"><h3>🎓 Modo instructor</h3><p class="note" style="margin:.4rem 0 1rem">Desbloquea todo el contenido para revisión. No modifica el progreso de estudiantes.</p><input class="num" type="password" id="pin" placeholder="PIN" style="text-align:center;font-size:1.3rem"><div style="display:flex;gap:.6rem;justify-content:center;margin-top:1rem"><button class="btn" id="pc">Cancelar</button><button class="btn pri" id="pk">Entrar</button></div></div>`;
   document.body.appendChild(d);const p=$('#pin',d);p.focus();
-  const tryIt=()=>{if(hash(p.value)===INST_PIN_HASH){INST=true;try{sessionStorage.setItem(KEY+'_inst','1')}catch(e){}d.remove();instBadge();renderInst()}else{p.value='';p.placeholder='PIN incorrecto';p.classList.add('bad')}};
+  const tryIt=()=>{if(hash(p.value)===INST_PIN_HASH){INST=true;try{sessionStorage.setItem(KEY+'_inst','1');sessionStorage.setItem(KEY+'_ik',p.value)}catch(e){}d.remove();instBadge();renderInst()}else{p.value='';p.placeholder='PIN incorrecto';p.classList.add('bad')}};
   $('#pk',d).onclick=tryIt;p.onkeydown=e=>{if(e.key==='Enter')tryIt()};$('#pc',d).onclick=()=>d.remove();
 }
 (()=>{let n=0,t;const lg=document.querySelector('header .logo');lg.addEventListener('click',e=>{e.stopPropagation();n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n>=5){n=0;INST?renderInst():askPin()}});if(location.hash==='#instructor'&&!INST)setTimeout(askPin,300);instBadge()})();
@@ -6382,6 +6420,7 @@ function renderInst(){
     <button class="tile on" id="i1">${I.cert}<h4>Modelo del diploma</h4><p>Vista previa con datos de ejemplo o con un nombre que escribas.</p><span class="soon go">Abrir ›</span></button>
     <button class="tile on" id="i2">${I.book}<h4>Módulos</h4><p>Recorre cualquier módulo y paso sin restricciones.</p><span class="soon go">Abrir ›</span></button>
     <button class="tile on" id="i3">${I.case}<h4>Casos clínicos</h4><p>Juega los casos o revisa sus respuestas.</p><span class="soon go">Abrir ›</span></button>
+    <button class="tile on" id="i5">${I.hand||I.book}<h4>Participantes</h4><p>Lista de inscritos con su avance y sus competencias clínicas, una por una.</p><span class="soon go">Abrir ›</span></button>
     <button class="tile on" id="i4">${I.quiz}<h4>Bancos de preguntas</h4><p>Examen (${BANK.length}), quiz (${PQ.length}), comprensión, checkpoints y casos, con respuestas.</p><span class="soon go">Abrir ›</span></button>
    </div>
    <div class="instUn"><h4>Habilitar un intento extra del examen</h4><p class="note">El estudiante te envía su documento y el número de intento que aparece en su pantalla. El código sirve solo para ese estudiante y ese intento.</p>
@@ -6392,7 +6431,7 @@ function renderInst(){
   $('#ugen').onclick=()=>{const d=$('#udc').value.replace(/\D/g,''),k=+$('#uat').value;if(d.length<4||k<4){toast('Escribe el documento y el número de intento (4 o más)');return}$('#uout').innerHTML=`Código para <b>${d}</b>, intento <b>${k}</b>: <span class="code">${unlockCode(d,k)}</span>`};
   $('#ipv').onclick=()=>renderCert(sampleCert($('#inm').value.trim(),$('#idc').value.trim()));
   $('#i2').onclick=()=>go('home');
-  $('#i3').onclick=()=>renderKeys('cases');
+  $('#i3').onclick=()=>renderKeys('cases');$('#i5').onclick=renderPart;
   $('#i4').onclick=()=>renderKeys('exam');
   $('#irs').onclick=()=>{if(confirm('¿Borrar todo el progreso guardado en este navegador?')){try{localStorage.removeItem(KEY)}catch(e){}S={done:{},steps:{},evalBest:null,name:'',doc:'',time:0,cert:null,review:[],cases:{}};ACC=null;try{localStorage.removeItem(ACCK)}catch(e){}renderSy();toast('Progreso reiniciado')}};
   $('#iout').onclick=()=>{INST=false;try{sessionStorage.removeItem(KEY+'_inst')}catch(e){}instBadge();go('home')};
