@@ -1280,6 +1280,13 @@ html.fzL .caRow{grid-template-columns:minmax(0,1fr)}html.fzL .caRt{text-align:le
 body.noAuth #app,body.noAuth footer{display:none!important}
 #authGate{display:none}body.noAuth #authGate{display:flex;min-height:70vh;align-items:center;justify-content:center;padding:1.5rem}
 .agBox{max-width:440px;text-align:center;padding:2rem 1.6rem;border-radius:20px;background:var(--card);border:1px solid var(--cardB);box-shadow:var(--shd)}.agBox h2{margin:.6rem 0}.agBox p{color:var(--mu);line-height:1.5}
+/* dónde voy y qué me falta */
+.mRoute{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin:.2rem 0 .6rem;padding:.55rem .8rem;border-radius:12px;border:1.5px solid var(--cyl);background:rgba(0,229,255,.06);font-size:.9rem}
+.mRoute:empty{display:none}.mrLeft{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.pChips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0;justify-content:center}.mrLeft .pChips{margin:0}
+.pChip{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .6rem;border-radius:999px;border:1.5px solid rgba(255,176,32,.55);background:rgba(255,176,32,.1);font:700 .8rem 'Montserrat',sans-serif;color:var(--tx);white-space:nowrap}
+.stNext .pChips{justify-content:flex-start}
+.whereM .mbox{max-width:460px;text-align:center}.whereM .wTxt{margin:.6rem 0 0;font-weight:700}.whereM .lnk{display:block;margin:.7rem auto 0}
 
 /* ===== HERO Clinical Premium ===== */
 :root{--card:rgba(9,24,45,.74);--cardB:rgba(255,255,255,.09);--rad:16px;--shd:0 12px 32px rgba(0,0,0,.38)}
@@ -1898,6 +1905,8 @@ body:where(.thL){background:radial-gradient(1200px 700px at 15% 20%,#cfdbe7 0%,t
 :where(body.thL) .flImg .flPs circle.ok:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){fill:#0f7544;filter:drop-shadow(0 0 6px rgba(21,162,94,0.4))}
 :where(body.thL) .tmFig:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){filter:drop-shadow(0 4px 6px rgba(20,40,70,0.175))}
 :where(body.thL) .lgExc:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border:1.5px solid rgba(200,129,0,0.5);background:rgba(200,129,0,0.1)}
+:where(body.thL) .mRoute:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){background:rgba(0,156,173,0.06)}
+:where(body.thL) .pChip:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border:1.5px solid rgba(200,129,0,0.55);background:rgba(200,129,0,0.1)}
 body:where(.thL){background:#eef0f7}
 :where(body.thL) .mCard:hover:not(.locked):where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)),:where(body.thL) .endCard:hover:not(.locked):where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)),:where(body.thL) .caseCard:hover:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){border-color:rgba(0,156,173,0.38)!important}
 :where(body.thL) .sub2:where(:not(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert,:is(.hero4,.modHero,.vsScreen,.vn,.lmon,.cThumb,.gasT,.vmScr,.jCine,.lxBox,.bcVis,.tpAir,.tpHy,.flStage,.plVis,.tmTrack,#cert) *)){color:#091724}
@@ -5205,9 +5214,9 @@ function storyRun(el,m,onDone){
   }
   function finish(rate){const v=miss===0?3:miss<=3?2:1,k2='k_'+C.ev;if(rate){if(C.ev)S.cases[k2]=Math.max(+S.cases[k2]||0,v);S.cases[key]=N;save()}const vv=+S.cases[k2]||v;
     const ev=EVD.find(x=>x[0]===C.ev),c=ev&&COMP.find(x=>x.id===ev[1]),si=m.steps.findIndex(x=>x.story),ns=m.steps[si+1];
-    $('#stSc',el).innerHTML=`<div class="stDone"><div class="em">✅</div><h3>${C.fmt?'Actividad completada':'Terminaste esta parte de la historia'}</h3><p>${C.scenes[N-1].end||''}</p>${C.endImg?jFig(C.endImg,C.endAlt):''}
+    $('#stSc',el).innerHTML=`<div class="stDone"><div class="em">✅</div><h3>${C.fmt?'Actividad terminada':'Historia terminada'}</h3><p>${C.scenes[N-1].end||''}</p>${C.endImg?jFig(C.endImg,C.endAlt):''}
      ${c?`<p class="jLv">Tu desempeño quedó en tus competencias (${c.t}): <em class="lv lv-${CLV[vv][0]}">${CLV[vv][1]}</em> · <button class="lnk" id="stXp">Ver mi avance ›</button></p>`:''}
-     <div class="stNext"><b>¿Qué sigue?</b> El paso ${si+2} de este módulo: <b>${ns?ns.ico+' '+ns.k:'continuar'}</b>. Toca el botón o usa <b>Siguiente ›</b> abajo.</div>
+     <div class="stNext"><b>⚠️ El módulo ${m.n} todavía no termina.</b> Te falta completar:<div class="pChips">${m.steps.slice(si+1).map(stepChip).join('')}</div>Sigue con el paso ${si+2}: <b>${ns?ns.ico+' '+ns.k:''}</b>.</div>
      <button class="btn pri stGo" id="stGo">Continuar con ${ns?ns.k:'el siguiente paso'} ›</button><button class="lnk stAg" id="stAgain">↻ Repetir desde el inicio</button></div>`;
     const x=$('#stXp',el);if(x)x.onclick=renderExp;$('#stAgain',el).onclick=()=>{k=0;miss=0;show()};
     $('#stGo',el).onclick=()=>{const nb=document.querySelector('#nx');if(nb&&!nb.disabled)nb.click()};
@@ -6019,21 +6028,33 @@ function renderHome(){
    <div class="homeFoot"><div class="prog">🏆 <span>Progreso</span><div class="tr"><div class="fi" style="width:${pct()}%"></div></div><b>${pct()} %</b><span class="tm" title="Tiempo con la pestaña activa y con actividad (se pausa tras 5 min sin interacción)">⏱ ${fmtT(S.time)}</span></div>
     <button class="evalBtn chamf ${examReady()||INST?'':'locked'}" id="evBtn">${examReady()||INST?I.target:I.lock}<span>Examen final<small>${examReady()?'10 preguntas · certificado':'Requiere módulos y casos'}</small></span></button></div></div>`;
   $('#ctaMain').onclick=()=>{if(S.cert)go('cert');else if(ni===-1&&!casesDone())renderCases();else if(ni===-1)go('eval');else go('mod',{id:MODS[ni].id,step:Math.min(S.steps[MODS[ni].id]||0,MODS[ni].steps.length-1)})};
-  $$('.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlockedMod(i)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast('🔒 Completa primero el módulo '+MODS[i-1].n);return}go('mod',{id:MODS[i].id})});
+  $$('.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlockedMod(i)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');whereBox(i);return}go('mod',{id:MODS[i].id})});
   $('#evBtn').onclick=()=>examReady()||INST?go('eval'):toast('🔒 Completa los 9 módulos y los 6 casos clínicos');
 }
 
+/* qué le falta a un módulo y aviso de dónde va */
+const pendSteps=m=>m.steps.map((s,i)=>({s,i})).filter(x=>x.i>=(S.steps[m.id]||0));
+const stepChip=s=>`<span class="pChip">${s.ico} ${s.k}</span>`;
+function whereBox(target){const ni=nextMod();if(ni<0)return;const m=MODS[ni],pend=pendSteps(m),at=Math.min(S.steps[m.id]||0,m.steps.length-1);
+  const d=document.createElement('div');d.className='modal whereM';d.innerHTML=`<div class="mbox"><div class="onbIc">🧭</div><h2>${target!=null?`El módulo ${MODS[target].n} todavía está bloqueado`:'Así vas'}</h2>
+   <p>${target!=null?`Se abre cuando termines el <b>Módulo ${m.n} · ${m.sh}</b>.`:`Vas en el <b>Módulo ${m.n} · ${m.sh}</b>.`}</p>
+   <p class="wTxt">Te falta completar:</p><div class="pChips">${pend.map(x=>stepChip(x.s)).join('')}</div>
+   <button class="btn pri" id="wGo">Ir a lo que me falta ›</button><button class="lnk" id="wX">Cerrar</button></div>`;
+  document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};$('#wX',d).onclick=()=>d.remove();$('#wGo',d).onclick=()=>{d.remove();go('mod',{id:m.id,step:at})}}
 function renderMod({id,step=0}){
   const mi=MODS.findIndex(m=>m.id===id),m=MODS[mi],st=m.steps[step];
   const reached=S.steps[id]||0;
   const canNext=()=>INST||step<(S.steps[id]||0)||!st.req&&!st.lesson&&!st.ck;
   app.innerHTML=`<div class="view modv"><section class="modHero ${step?'cmp':''} ${m.amber?'amber':''} ${COVERS[m.id]?'':'noImg'}" ${COVERS[m.id]?`style="--img:url(${COVERS[m.id]})"`:''}><div class="mhL"><button class="back" onclick="go('home')">← Inicio</button><div class="mhB"><div class="mhTx"><div class="mhK">Módulo ${m.n} · ${modMin(m)} min aprox. · ${m.steps.length} pasos</div><h1>${m.t}</h1></div><div class="ring" style="--p:${modPct(m)}"><span>${modPct(m)}%</span></div></div></div>${COVERS[m.id]?'<div class="mhImg" role="img" aria-label="Imagen ilustrativa del módulo"></div>':''}</section>
    <div class="track">${m.steps.map((s,i)=>`<button class="tk ${i===step?'on':''} ${i<step||i<reached?'seen':''} ${!INST&&i>Math.max(reached,step)?'lk':''}" data-i="${i}" title="${s.k}"><span>${s.ico}</span><small>${s.k}</small><em>${i+1}</em></button>`).join('')}</div>
+   <div class="mRoute" id="mRoute"></div>
    <div class="stage">${step===0&&JORGE[m.id]?'<div id="jsc"></div>':''}<div class="sTitle"><span class="k ${st.k==='Terapia Respiratoria'||st.k==='Checkpoint'?'gr':st.k==='Lo esencial'?'am':st.jorge?'jg':''}">${st.ico} ${st.k}</span>${st.t}</div>${st.lead?`<p class="lead">${st.lead}</p>`:'<div style="height:.8rem"></div>'}<div id="w"></div></div>
    <div class="navB"><button class="btn" id="pv" ${step===0?'disabled':''}>‹ Anterior</button><span class="stepN" id="req"></span><button class="btn pri" id="nx">${step<m.steps.length-1?'Siguiente ›':mi<MODS.length-1?'Siguiente módulo ›':'Ir a los casos clínicos ›'}</button></div></div>`;
   const W=$('#w'),nx=$('#nx'),rq=$('#req');
   const lockNext=()=>{const c=canNext();nx.disabled=!c;rq.innerHTML=c?`Paso ${step+1} de ${m.steps.length}`:`🔒 ${st.req||('Responde la pregunta de comprensión para continuar.')}`};
-  const ok=()=>{if((S.steps[id]||0)<step+1){S.steps[id]=step+1;if(step===m.steps.length-1)S.done[id]=true;save()}lockNext();nx.classList.add('pulse')};
+  const route=()=>{const pend=pendSteps(m).filter(x=>x.i!==step||(S.steps[id]||0)<=step);const R=$('#mRoute');if(!R)return;
+    R.innerHTML=S.done[id]?`<b>✓ Módulo ${m.n} completado.</b> Puedes repasar cualquier paso.`:`<span class="mrHere">📍 Estás en el paso <b>${step+1} de ${m.steps.length}</b> · ${st.ico} ${st.k}</span>${pend.length?`<span class="mrLeft">Para terminar el módulo te falta: ${pend.map(x=>stepChip(x.s)).join('')}</span>`:''}`};
+  const ok=()=>{if((S.steps[id]||0)<step+1){S.steps[id]=step+1;if(step===m.steps.length-1)S.done[id]=true;save()}lockNext();route();nx.classList.add('pulse')};
   if(st.lesson)lessonBlocks(W,m,ok);
   else if(st.story)storyRun(W,m,ok);
   else if(st.k==='Lo esencial'){W.innerHTML=ess(m.ess);if(S.review.includes(id)){S.review=S.review.filter(x=>x!==id);S.revT=Date.now();save();toast('✓ Repaso registrado')}}
@@ -6042,10 +6063,10 @@ function renderMod({id,step=0}){
   else if(st.ck)mcq(W,m.ck,(sc,n,wr,miss)=>{ok();if(EVD.some(e=>e[0]==='ck_'+m.id))rateEv('ck_'+m.id,miss);confetti();W.innerHTML=`<div class="doneBox"><div class="em">🏅</div><h3>¡Módulo ${m.n} completado!</h3><p>${mi<MODS.length-1?'Se desbloqueó el módulo '+MODS[mi+1].n+'.':'Se desbloquearon los casos clínicos.'}</p></div>`},{retry:true});
   else st.w(W,ok);
   if($('#jsc'))jorgeScene($('#jsc'),m);
-  lockNext();
+  lockNext();route();
   $$('.tk').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(INST||i<=Math.max(S.steps[id]||0,step))go('mod',{id,step:i});else toast('🔒 Completa el paso actual')});
   $('#pv').onclick=()=>go('mod',{id,step:step-1});
-  nx.onclick=()=>{if(nx.disabled)return;if(step<m.steps.length-1)go('mod',{id,step:step+1});else if(mi<MODS.length-1)go('mod',{id:MODS[mi+1].id,step:0});else renderCases()};
+  nx.onclick=()=>{if(nx.disabled)return;if((S.steps[id]||0)<step+1&&!st.req&&!st.lesson&&!st.ck){S.steps[id]=step+1;if(step===m.steps.length-1)S.done[id]=true;save()}if(step<m.steps.length-1)go('mod',{id,step:step+1});else if(mi<MODS.length-1)go('mod',{id:MODS[mi+1].id,step:0});else renderCases()};
 }
 
 /* ================= EXAM ================= */
@@ -6528,7 +6549,7 @@ function renderHome(view){
   if(S.cert)cont={t:'¡Curso aprobado!',s:'Descarga o vuelve a ver tu certificado.',b:'Ver certificado',ic:'medal',f:()=>go('cert')};
   else if(ni===-1&&!casesDone())cont={t:'Casos clínicos',s:`${cd} de 6 resueltos · requisito para el examen`,b:'Continuar casos',ic:'hospital',f:renderCases};
   else if(ni===-1)cont={t:'Examen final',s:'10 preguntas · aprobación 8/10',b:'Presentar examen',ic:'target',f:()=>go('eval')};
-  else{const m=MODS[ni],st=Math.min(S.steps[m.id]||0,m.steps.length-1);cont={t:`Módulo ${m.n} · ${m.sh}`,s:st?`Paso ${st+1} de ${m.steps.length} · ${m.steps[st].k}`:`${modMin(m)} min aprox.`,b:ni===0&&!S.steps.m0?'Empezar curso':'Continuar',ic:MODICON[m.id],f:()=>go('mod',{id:m.id,step:st})}}
+  else{const m=MODS[ni],st=Math.min(S.steps[m.id]||0,m.steps.length-1);cont={t:`Módulo ${m.n} · ${m.sh}`,s:st?`Vas en el paso ${st+1} de ${m.steps.length}: ${m.steps[st].k} · te faltan ${m.steps.length-st} para terminar el módulo`:`${modMin(m)} min aprox.`,b:ni===0&&!S.steps.m0?'Empezar curso':'Continuar',ic:MODICON[m.id],f:()=>go('mod',{id:m.id,step:st})}}
   const card=(m,i)=>{const lk=!unlockedMod(i),pc=modPct(m);return `<button class="mCard ${lk?'locked':''} ${S.done[m.id]?'done':''} ${m.amber?'amber':''}" data-i="${i}"><div class="mCov" ${COVERS[m.id]?`style="background-image:url(${COVERS[m.id]});background-position:${CPOS[m.id]||'center 35%'}"`:''}>${COVERS[m.id]?'':`<span class="covIc">${svgI(MODICON[m.id])}</span>`}<span class="mNum">${m.n}</span>${lk?`<span class="mLock">${svgI('lock')}</span>`:S.done[m.id]?`<span class="mDone">${svgI('check')}</span>`:''}</div><div class="mBody"><h4>${m.sh}</h4><p>${m.t.split(':').slice(1).join(':').trim()||m.t}</p><div class="mMeta"><span>${svgI('timer')} ${modMin(m)} min</span><span>${pc}%</span></div><div class="mBar"><i style="width:${pc}%"></i></div></div></button>`};
   const SP=S.cert?null:sessionPlan();
   app.innerHTML=`<div class="hbg"></div><div class="view home4">
@@ -6548,7 +6569,7 @@ function renderHome(view){
    </div>
    <p class="note" style="text-align:center;margin-top:1.6rem">${svgI(ACC?'cloudok':'save')} ${ACC?`Avance guardado en la nube (${ACC.doc}): continúa en cualquier dispositivo con tu documento y clave.`:SHEET_URL?'Tu avance está solo en este dispositivo. <a href="#" id="hl">Guárdalo en la nube</a> para continuar en otro equipo.':'Tu progreso se guarda solo en este navegador y dispositivo.'} · <a href="#" id="hw">¿Cómo funciona el curso?</a></p></div>`;
   $('#ccGo').onclick=cont.f;{const g=$('#ssGo');if(g&&SP)g.onclick=()=>go('mod',{id:SP.out[0].m.id,step:SP.out[0].s})}$('#expGo').onclick=renderExp;$('#hcGo').onclick=cont.f;$('#vg').onclick=()=>renderHome('grid');$('#vm').onclick=()=>renderHome('map');
-  $$('.mCard,.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlockedMod(i)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast('🔒 Completa primero el módulo '+MODS[i-1].n);return}go('mod',{id:MODS[i].id,step:Math.min(S.steps[MODS[i].id]||0,MODS[i].steps.length-1)})});
+  $$('.mCard,.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlockedMod(i)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');whereBox(i);return}go('mod',{id:MODS[i].id,step:Math.min(S.steps[MODS[i].id]||0,MODS[i].steps.length-1)})});
   $('#eC').onclick=()=>S.done.m7||INST?renderCases():toast('🔒 Completa los 9 módulos');
   $('#eE').onclick=()=>examReady()||INST?go('eval'):toast('🔒 Completa los módulos y los 6 casos');
   $('#eK').onclick=()=>S.cert?go('cert'):toast('🔒 Aprueba el examen final');
@@ -6640,7 +6661,8 @@ function push(force){
  if(!force&&SY.rev===SY.sent)return;
  const rev=SY.rev;SY.busy=true;setSy('up');
  jsonp({action:'save',doc:ACC.doc,ph:ACC.ph,state:pack()},r=>{SY.busy=false;SY.lastPush=Date.now();
-  if(r&&r.ok){SY.sent=rev;SY.last=Date.now();if(r.state)adopt(r.state);SY.sig=sigOf();
+  if(r&&r.ok){SY.sent=rev;SY.last=Date.now();const bf=JSON.stringify([S.steps,S.done]);if(r.state)adopt(r.state);SY.sig=sigOf();
+   if(bf!==JSON.stringify([S.steps,S.done])&&document.querySelector('.home4')){renderHome();toast('↻ Tu avance se actualizó desde otro dispositivo')}
    if(SY.rev===rev){try{localStorage.removeItem(KEY+'_pend')}catch(e){}setSy('ok')}else sched(1500)}
   else if(r&&r.error==='bloqueado'){ACC=null;try{localStorage.removeItem(ACCK)}catch(e){}setSy('off');toast(BLOQ);loginBox()}
   else if(r&&(r.error==='clave'||r.error==='nuevo')){ACC=null;try{localStorage.removeItem(ACCK)}catch(e){}setSy('off');toast('Tu sesión ya no es válida. Ingresa de nuevo.');loginBox()}
@@ -6753,7 +6775,7 @@ function cloudBoot(){
  if(ACC){S.doc=ACC.doc;S.name=S.name||ACC.name;SY.sig=sigOf();SY.rev++;push(true)}
  else if(S.onb)loginBox();
  addEventListener('online',()=>ACC&&push(true));
- document.addEventListener('visibilitychange',()=>{if(document.hidden)beacon();else if(ACC&&Date.now()-SY.lastPush>60000)push(true)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)beacon();else if(ACC&&Date.now()-SY.lastPush>5000)push(true)});
  addEventListener('pagehide',beacon);
  setInterval(()=>{if(ACC&&SY.st==='err')push(true)},60000)}
 
